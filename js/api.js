@@ -1,7 +1,8 @@
-// The local phone preview serves the same sample as file and loopback previews.
+// GitHub Pages and local previews use only the public story bundled below.
 // Switch to the real, same-origin contract on localhost with ?connected.
 const storyAPI = (() => {
-  const preview = document.documentElement.hasAttribute('data-local-preview') ||
+  const preview = location.hostname.endsWith('.github.io') ||
+    document.documentElement.hasAttribute('data-local-preview') ||
     location.protocol === 'file:' ||
     (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
       !new URLSearchParams(location.search).has('connected'));
