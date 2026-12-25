@@ -1,0 +1,213 @@
+/* Paper stickers */
+:root{--petal:#ffd6e0;--cocoa:#805548;--pink-paper:#fff0ee}
+[data-sticker]{display:block;position:relative}
+.sticker{
+  display:block;overflow:visible;width:100%;height:auto;fill:none;stroke:none;
+  stroke-linejoin:round;stroke-linecap:round;transform:none;
+  filter:drop-shadow(0 5px 0 #430e2817) drop-shadow(0 8px 9px #22092235)
+}
+.sticker *{pointer-events:none}
+.sticker .smile-eye,.sticker :is(.shy,.hug) .eye{display:none}
+.sticker :is(.shy,.hug) .smile-eye{display:block}
+.sticker :is(.shy,.hug) .cheek{transform:scale(1.16)}
+.sticker :is(.ear,.wave,.bud,.breath,.head,.posy,.ribbon,.eye,.float-love,.glint){
+  transform-box:fill-box;transform-origin:center
+}
+.sticker :is(.ear,.wave,.bud,.posy,.breath){transform-origin:50% 100%}
+.sticker .wave{transform-origin:16% 87%}
+.sticker .cheek{transition:transform .35s,fill .35s}
+.sticker .bud{transform-origin:center 75%}
+.sticker .head{transform-origin:50% 88%}
+.sticker .float-love{transform-origin:center}
+@keyframes blink{0%,41%,45%,76%,79%,100%{transform:scaleY(1)}43%,77.5%{transform:scaleY(.07)}}
+@keyframes breathe{50%{transform:scale(1.009,1.021) translateY(-1px)}}
+@keyframes twitch{0%,64%,90%,100%{transform:none}70%{transform:rotate(-9deg)}80%{transform:rotate(5deg)}}
+@keyframes twirl{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes wave{0%,100%{transform:none}25%,70%{transform:rotate(-26deg)}45%,85%{transform:rotate(12deg)}}
+@keyframes flutter{0%,100%{transform:translateY(4px) rotate(-7deg)}50%{transform:translateY(-5px) rotate(8deg)}}
+@keyframes kiss{0%,30%{transform:translate(-72px,103px) scale(.1);opacity:0}55%{opacity:1}100%{transform:translate(35px,-18px) scale(1.15);opacity:0}}
+@keyframes offer{0%,100%{transform:rotate(0)}35%{transform:scale(1.065) rotate(-7deg)}70%{transform:scale(1.03) rotate(6deg)}}
+@keyframes hop{0%,100%{translate:0 0}40%{translate:0 -6%;rotate:-4deg}68%{translate:0 -1%;rotate:3deg}}
+@keyframes appear{0%{opacity:0;transform:translateY(24px) scale(.5) rotate(-5deg)}65%{opacity:1;transform:scale(1.05)}100%{transform:none}}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg) translateY(3px)}}
+body:not(.still) .sticker .eye{animation:blink 5.25s infinite}
+body:not(.still) .sticker .bunny .eye{animation-delay:-1.5s}
+body:not(.still) .sticker .ear{animation:twitch 4.3s ease-in-out infinite}
+body:not(.still) .sticker .ear-1{animation-delay:-.27s}
+body:not(.still) .sticker .breath{animation:breathe 3.25s infinite ease-in-out}
+body:not(.still) .sticker .bunny .breath{animation-delay:-1.3s}
+body:not(.still) .sticker .glint{animation:gleam 2.6s ease-in-out infinite}
+body:not(.still) .sticker .float-love{animation:flutter 3.2s ease-in-out infinite}
+body:not(.still) .sticker .little{animation-delay:-1.4s}
+body:not(.still) [data-sticker=kisses] .float-love:not(.little){animation:kiss 3.4s infinite}
+body:not(.still) .sticker .ribbon{animation:twirl 3s ease-in-out infinite}
+body:not(.still) .sticker .bud{animation:bloom .72s calc(.16s + var(--order)*75ms) backwards}
+body:not(.still) .sticker .wave{animation:wave 2.9s ease-in-out infinite}
+body:not(.still) .delighted .wave{animation:wave .68s ease-in-out 3}
+body:not(.still) .delighted .head{animation:nod .73s ease-in-out}
+body:not(.still) .delighted .posy{animation:offer 1s ease-in-out}
+body:not(.still) .delighted .sticker{animation:hop .52s ease-in-out}
+body:not(.still) .delighted .cheek{animation:rosy 1.9s both}
+@keyframes rosy{20%,70%{fill:#ff738b;transform:scale(1.25)}}
+.still .delighted .cheek,.offered .cheek{fill:#ff8199;transform:scale(1.12)}
+.still .delighted .wave{transform:rotate(-23deg)}
+.friend{width:clamp(76px,13svh,125px);border-radius:40%}
+body:not(.still) .friend{animation:appear .65s .24s backwards}
+.friend:hover .cheek,[data-open]:hover .cheek,#peek:hover .cheek{fill:#ff889f;transform:scale(1.13)}
+#reasons .content{gap:clamp(12px,2.5svh,28px)}
+#reasons .friend{margin-bottom:-1.4svh}
+#planters{display:flex;align-items:center;justify-content:center;width:100%;gap:clamp(4px,2.4vw,24px)}
+#planters .friend{width:min(18vw,108px)}
+#planters .primary{min-width:0;font-size:clamp(14px,4vw,16px);padding-inline:clamp(12px,3vw,26px)}
+
+/* The two surprises */
+#gift.opened .content{gap:clamp(14px,2.6svh,32px)}
+#gift.opened .present{height:clamp(222px,36svh,390px)}
+#gift:has(#gifts:not([hidden])){background:radial-gradient(ellipse at 50% 53%,#873453 0%,#451f42 40%,#111635 78%)}
+#gift:has(#gifts:not([hidden])):after,#letter:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 10% 0,#ffbd8140,transparent 36%),radial-gradient(ellipse at 92% 0,#fa8ba42b,transparent 40%)
+}
+#gifts h2,#flower-gift h2{font-size:clamp(32px,min(9vw,6.7svh),76px)}
+#gifts h2 em,#flower-gift h2 em{font-size:1.2em;color:var(--petal)}
+.invitation{font-size:clamp(15px,2.2svh,21px);letter-spacing:.02em;color:#ffebd6}
+.pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;
+  width:min(100%,76svh,790px);gap:clamp(10px,4.6vw,88px);margin:1.3svh 0
+}
+.pair button{flex-direction:column;gap:clamp(12px,2.25svh,25px);border-radius:36px}
+.pair [data-sticker]{width:100%;transition:transform .4s}
+.pair button:hover [data-sticker]{transform:translateY(-5px)}
+.choice-label{
+  display:grid;place-items:center;min-height:50px;width:100%;padding:10px 2px;
+  background:linear-gradient(#fff8ed,#ffd6e0);border:1px solid #ffe5a4;color:#872342;
+  font:clamp(18px,min(5.35vw,3.45svh),35px)/1.18 Christmas,serif;
+  border-radius:50px;box-shadow:0 6px 20px #21092559,inset 0 0 0 3px #fff7ed,inset 0 0 0 4px #ea95a1
+}
+.pair button:active .choice-label{transform:scale(.97)}
+.pair button:hover .choice-label{box-shadow:0 0 28px #ff9ba976,inset 0 0 0 3px #fff7ed,inset 0 0 0 4px #ea95a1}
+body:not(.still) .pair button [data-sticker]{animation:hover 4s ease-in-out infinite}
+body:not(.still) .pair button+button [data-sticker]{animation-delay:-1.8s}
+body:not(.still) #gifts{animation:rise .78s both}
+body:not(.still) .pair button .sticker{animation:appear .68s .12s backwards}
+body:not(.still) .pair button.delighted .sticker{animation:hop .53s}
+#gifts .next{gap:10px;text-decoration:none;color:#ffedcb}
+#skip-reveal{color:var(--snow)}
+.actions{display:flex;align-items:center;justify-content:center;gap:clamp(8px,4vw,32px)}
+.actions .primary{min-width:0;min-height:48px;padding:12px clamp(15px,4vw,25px);font-size:clamp(14px,3.8vw,16px)}
+.actions .text-button{padding:0 4px}
+#offer{width:min(86vw,37svh,425px);border-radius:40%;position:relative}
+#offer [data-sticker]{width:100%}
+#offer .sticker{filter:drop-shadow(0 8px 9px #030e22aa)}
+#offer:after{content:"";position:absolute;inset:auto 8% -1%;height:7%;background:radial-gradient(ellipse,#060e26a8,transparent 70%);z-index:-1}
+#flower-note{min-height:2.5em;display:grid;place-items:center;color:var(--petal);max-width:21em}
+#flower-gift .actions{margin-top:-1svh}
+#flower-gift{gap:clamp(10px,2svh,24px)}
+#grow:hover{transform:none}
+.sticker .right-paw{transform-box:fill-box;transform-origin:82% 80%}
+@keyframes paw-wave{35%,85%{transform:translate(6px,-13px) rotate(39deg)}60%{transform:rotate(15deg)}}
+body:not(.still) .delighted .bunny .right-paw{animation:paw-wave .53s}
+@media(min-aspect-ratio:3/4){
+  #offer{width:min(35svh,410px)}
+  #reasons .friend{width:clamp(58px,10svh,103px)}
+  #reasons #hearts{margin:1svh 0;row-gap:2svh}
+  #reasons #hearts button{width:min(12svh,137px)}
+  #reasons .content{gap:2svh}
+  #reasons h2{font-size:clamp(31px,6svh,66px)}
+}
+#flower-gift .phrase{font-size:clamp(21px,min(6vw,3.3svh),34px)}
+body:not(.still) #offer.offered + #flower-note{animation:rise .65s ease-out both}
+#flowers:has(#flower-gift:not([hidden])){background:radial-gradient(ellipse at 50% 55%,#884b62,#392946 43%,#0c172c 86%)}
+
+/* A cream envelope, gold piping and a moulded heart seal */
+#letter .content{gap:clamp(8px,2.4svh,24px)}
+#sealed{display:flex;align-items:center;flex-direction:column;gap:clamp(18px,3svh,40px)}
+#sealed h2{font:clamp(40px,min(12vw,8svh),90px)/1.15 Writing,cursive;color:var(--petal)}
+.post{position:relative;width:min(77vw,48svh,435px);aspect-ratio:.925;display:flex;align-items:end}
+#peek{position:absolute;top:-2%;width:64%;left:18%;border-radius:42%;transition:transform .65s}
+#peek .sticker{filter:drop-shadow(0 5px 8px #210b3044)}
+.post:has(.opening) #peek{transform:translate(8%,-61%) scale(.49) rotate(7deg)}
+#envelope{
+  position:relative;width:100%;aspect-ratio:1.55;background:#c89c66;
+  border-radius:8px;perspective:850px;box-shadow:0 18px 48px #0e031c99;isolation:isolate
+}
+#envelope:after{
+  background:linear-gradient(32deg,transparent 46%,#e5b96b 46.4%,transparent 47%),
+    linear-gradient(-32deg,transparent 46%,#e5b96b 46.4%,transparent 47%),
+    linear-gradient(#f5c6a8,#fff0d7)
+}
+.seal{
+  position:absolute;z-index:2;width:20%;aspect-ratio:1;display:grid;place-items:center;
+  filter:drop-shadow(1px 4px 3px #77322588)
+}
+.seal svg{width:100%;height:100%;stroke:#9e1d38;stroke-width:5;fill:url(#jam)}
+.seal:after{
+  content:"N";position:absolute;color:#ffe7ae;font:clamp(21px,min(8vw,4.5svh),43px)/1 Writing;
+  top:27%;text-shadow:0 2px 2px #a21031;transform:rotate(-10deg)
+}
+.paper{overflow:hidden;color:var(--cocoa);font:clamp(22px,min(7vw,4svh),41px) Writing;text-align:left;padding:6%}
+.paper:after{content:"";display:block;height:70%;background:repeating-linear-gradient(transparent 0 16%,#f5cfbb 16% 18%)}
+#sealed:has(.opening) #read{opacity:0}
+#sealed:has(.opening) h2{opacity:0;transition:opacity .2s}
+.letter-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.letter-heading h2{font-size:clamp(30px,7.4vw,45px);text-wrap:balance}
+.letter-heading .friend{width:clamp(52px,16vw,88px);flex-shrink:0;transform:rotate(6deg)}
+.sign-off{color:#a92647;text-align:center;font:clamp(27px,min(7.8vw,4.4svh),42px)/1.22 Writing,cursive;margin:22px 0 10px;text-wrap:balance}
+.hug{display:flex;align-items:center;justify-content:center;gap:16px}
+.hug:before,.hug:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c38b42)}
+.hug:after{transform:rotate(180deg)}
+.hug .friend{width:clamp(125px,42vw,196px)}
+#letter article{padding:clamp(23px,5.9vw,45px);border-radius:6px}
+@media(max-width:359px){
+  .pair{gap:9px}
+  .choice-label{font-size:17px;min-height:45px}
+  #gifts h2,#flower-gift h2{font-size:30px}
+  #flower-gift .actions{gap:8px}
+  #flower-gift .actions button{font-size:14px}
+  #letter .actions{gap:10px}
+}
+@media(max-height:665px){
+  #sealed{gap:14px}
+  .post{width:min(71vw,43svh)}
+  #flowers #flower-gift{gap:8px}
+  #offer{width:min(75vw,35svh)}
+  #reasons .friend{width:58px}
+  #reasons .content{gap:10px}
+  #gifts .pair{margin:0}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #gifts .pair{width:min(75vw,100svh)}
+  #gifts h2,#flower-gift h2{font-size:29px}
+  #gifts h2 em,#flower-gift h2 em{display:inline}
+  #gifts .pair button{gap:6px}
+  #gift.opened #gifts{gap:5px}
+  #gifts .choice-label{min-height:42px}
+  #gifts .sticker{height:33svh}
+  #offer{width:30svh}
+  #flowers #flower-gift{gap:6px}
+  #flowers:has(#flower-gift:not([hidden])),#letter:has(#sealed:not([hidden])){padding-bottom:10px}
+  #letter .content{gap:4px}
+  #letter #read{min-height:43px;padding-block:10px}
+  #sealed h2{font-size:32px}
+  #sealed{gap:8px}
+  .post{width:39svh}
+  .seal:after{font-size:17px}
+}
+
+@media(max-height:630px) and (orientation:portrait){
+  #reasons #hearts{margin:4px 0;row-gap:10px}
+  #reasons .content{gap:6px}
+  #reasons h2{font-size:30px}
+  #letter .letter-heading{margin-bottom:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #night-garden .friend{width:62px}
+  #night-garden #garden{height:46svh}
+  #night-garden h2{font-size:26px}
+  #night-garden h2 em{display:inline}
+  #night-garden #blooms{height:70%}
+  #night-garden .signature{font-size:17px}
+  #night-garden #grow,#night-garden .next{min-height:42px;padding-block:9px}
+  #night-garden .phrase{font-size:17px}
+  #night-garden,#flowers.grown #night-garden{gap:1svh}
+}

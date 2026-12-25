@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 96">
+<defs>
+<g id="deer" stroke="#0b1126" fill="#0b1126" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 34Q4 38 6 29L19 31C34 19 50 45 60 14L71 13L79 19L75 21L66 20Q62 30 57 38L71 32L84 39L70 36L55 46L74 45L83 56L71 49L51 49L44 40L30 39L13 53L1 52L12 50L20 40L0 42Z"/>
+<path d="M62 16L53 12M67 16Q53 7 55 1M59 9L50 6M64 12L63 3M64 9L69 4" stroke-width="2" fill="none"/>
+</g></defs>
+<use href="#deer" x="103" y="26"/><use href="#deer" x="192" y="14"/><use href="#deer" x="282"/>
+<path fill="#0b1126" d="M4 53Q43 66 67 62Q89 61 86 54Q99 57 76 79H24Q13 76 4 53M16 59Q15 30 45 46L38 36Q57 22 62 39Q70 53 63 55L74 60L58 69Z"/>
+<path d="M12 86H81Q99 84 100 76M36 78L30 86M69 79L63 85" stroke="#0b1126" stroke-width="3" fill="none"/>
+<path d="M55 54Q110 89 161 51Q204 60 246 40Q293 49 342 27" stroke="#0b1126" stroke-width="2" fill="none"/></svg>

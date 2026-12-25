@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" preserveAspectRatio="none">
+ <defs>
+  <g id="fir">
+   <path d="M0 0Q-4 19-13 28L-6 26Q-12 40-20 44L-10 42L-27 65L-13 60Q-19 74-33 81L-18 79L-41 106L-36 103L-19 99Q-30 116-47 123L-23 121Q-33 137-52 145L-5 140L-4 160H4L5 140L56 148Q30 133 24 118L46 125Q30 110 24 96L42 104Q24 87 18 77L30 81L14 60L26 65L10 41L20 45L7 26L13 28Z"/>
+   <path d="M-15 40L-6 35M-29 80L-8 71M7 53L19 59M-35 104L-20 100M-44 143L-14 134M9 108L34 118M3 131L30 139" stroke="#b8d0fd" stroke-opacity=".18" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g id="hill">
+   <path d="M0 120Q165 175 260 210T510 255V290H0Z"/>
+   <use href="#fir" transform="translate(0 5) scale(1.1)"/>
+   <use href="#fir" transform="translate(56 91) scale(.6)"/>
+   <use href="#fir" transform="translate(95 66) scale(.8)"/>
+   <use href="#fir" transform="translate(141 127) scale(.43)"/>
+   <use href="#fir" transform="translate(161 98) scale(.67)"/>
+   <use href="#fir" transform="translate(204 140) scale(.42)"/>
+   <use href="#fir" transform="translate(236 144) scale(.51)"/>
+   <use href="#fir" transform="translate(260 180) scale(.34)"/>
+   <use href="#fir" transform="translate(312 171) scale(.42)"/>
+   <use href="#fir" transform="translate(338 186) scale(.36)"/>
+   <use href="#fir" transform="translate(402 208) scale(.2)"/>
+  </g>
+ </defs>
+ <g fill="#7186b4" opacity=".24"><use href="#hill" transform="translate(72 54) scale(.96 .81)"/><use href="#hill" transform="translate(940 65) scale(-.88 .78)"/></g>
+ <g fill="#050b20"><use href="#hill"/><use href="#hill" transform="translate(1000 18) scale(-1 .94)"/></g>
+</svg>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111B35">
+  <meta name="referrer" content="no-referrer">
+  <title>A Magical Christmas for NISA</title>
+  <link rel="icon" href="assets/images/heart.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script defer src="js/api.js"></script>
+  <link rel="stylesheet" href="css/finale.css">
+  <script defer src="js/components/finale.js"></script>
+  <script defer src="js/components/snow.js"></script>
+  <script defer src="js/components/garden.js"></script>
+  <link rel="stylesheet" href="css/keepsakes.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script defer src="js/components/stickers.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="heart" viewBox="0 0 100 94"><path d="M50 90C43 84 4 59 4 30C4 3 35-4 50 17C65-4 96 3 96 30C96 59 57 84 50 90Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0Q17 15 29 16Q17 17 16 32Q15 17 3 16Q15 15 16 0" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <main id="story" data-scene="0">
+    <canvas aria-hidden="true" id="magic"></canvas>
+    <nav aria-label="Story controls">
+      <button class="round" id="back" aria-label="Previous scene" hidden><svg class="reverse"><use href="#right"/></svg></button>
+      <div id="steps" hidden></div>
+      <button class="round" id="motion" aria-label="Pause animations">
+        <svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" d="m8 5 11 7-11 7Z"/></svg>
+      </button>
+    </nav>
+    <section id="entrance" aria-labelledby="title">
+      <div class="content">
+        <div class="keepsake" aria-hidden="true">
+          <img src="assets/images/heart.svg" alt="">
+          <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+        </div>
+        <h1 id="title">A Magical Christmas <span class="dedication"><span><i>for</i> NISA</span></span></h1>
+        <button class="primary" id="begin">Begin our story <svg aria-hidden="true"><use href="#right"/></svg></button>
+        <p id="story-status" role="status"></p>
+      </div>
+    </section>
+    <section id="gift" hidden aria-labelledby="christmas">
+      <div class="content" id="gift-intro">
+        <h2 id="christmas">Merry Christmas, <em>My Beautiful Girl NISA</em></h2>
+        <div class="present">
+          <div class="radiance"></div>
+          <div id="wishes" aria-live="polite" hidden><strong>I miss you.</strong><strong>I love you.</strong>More than words can say.</div>
+          <button id="box" aria-label="Open your Christmas gift">
+            <span class="parcel body"></span>
+            <span class="parcel lid"><img src="assets/images/bow.svg" alt=""></span>
+          </button>
+        </div>
+        <button class="primary" id="unwrap">Open my gift</button>
+        <button class="text-button" id="skip-reveal" hidden>Choose a surprise</button>
+      </div>
+      <div id="gifts" class="content" hidden>
+        <h2 id="surprise-title">Something special for <em>my beautiful NISA.</em></h2>
+        <p class="invitation">Choose your little surprise.</p>
+        <div class="pair">
+          <button data-open="letter">
+            <span data-sticker="mail"></span>
+            <span class="choice-label">A Letter for You</span>
+          </button>
+          <button data-open="flowers">
+            <span data-sticker="bouquet"></span>
+            <span class="choice-label">Flowers for You</span>
+          </button>
+        </div>
+        <button class="primary" data-finale hidden>One Last Surprise ❤️</button>
+        <button class="text-button next">Explore our world <svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </section>
+    <section id="world" hidden aria-label="Our Christmas world">
+      <div class="moon"></div>
+      <img class="sleigh" src="assets/images/sleigh.svg" alt="">
+      <div class="landscape" aria-hidden="true">
+        <div id="village"><div id="smoke"></div></div>
+        <div class="banks"></div>
+      </div>
+      <div class="content">
+        <h2>If I could create a little world just for us, I would fill it with love, happiness and beautiful moments with you.</h2>
+        <div class="tour">
+          <button class="round" id="west" aria-label="Look left"><svg class="reverse"><use href="#right"/></svg></button>
+          <button class="primary next">To the garden</button>
+          <button class="round" id="east" aria-label="Look right"><svg><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="flowers" hidden aria-labelledby="garden-title">
+      <div class="content" id="flower-gift" hidden>
+        <h2 id="flower-title">Pretty flowers <em>for my pretty girl.</em></h2>
+        <button id="offer" aria-label="Tap the bouquet" aria-describedby="flower-note">
+          <span data-sticker="offer"></span>
+        </button>
+        <p class="phrase" id="flower-note" aria-live="polite">Tap the bouquet</p>
+        <button class="primary" data-finale hidden>One Last Surprise ❤️</button>
+        <div class="actions">
+          <button class="text-button" data-gifts>Back to gifts</button>
+          <button class="primary" id="visit-garden">Visit the garden</button>
+        </div>
+      </div>
+      <div class="content" id="night-garden">
+        <h2 id="garden-title">These flowers are for you, <em>my beautiful NISA.</em></h2>
+        <div id="garden">
+          <div class="signature"><svg viewBox="0 0 100 94" aria-hidden="true"><path pathLength="1" d="M50 90C43 84 4 59 4 30C4 3 35-4 50 17C65-4 96 3 96 30C96 59 57 84 50 90Z"/></svg><span>NISA</span></div>
+          <svg id="blooms" viewBox="0 0 420 300" aria-hidden="true"></svg>
+        </div>
+        <p class="phrase" hidden>Even the most beautiful flowers cannot compare to you.</p>
+        <div id="planters">
+          <button class="friend" data-sticker="teddy" aria-label="Make the teddy blush"></button>
+          <button class="primary" id="grow">Grow My Flowers</button>
+          <button class="friend" data-sticker="bunny" aria-label="Make the bunny wave"></button>
+        </div>
+        <button class="primary next" hidden>Follow the hearts</button>
+      </div>
+    </section>
+    <section id="reasons" hidden aria-labelledby="reasons-title">
+      <div class="content">
+        <button class="friend" data-sticker="sweetheart" aria-label="Give the little bear a heart"></button>
+        <h2 id="reasons-title">Six reasons <em>I love you</em></h2>
+        <div id="hearts"></div>
+        <p class="phrase" id="reason" aria-live="polite">Tap a heart to read a reason.</p>
+        <button class="primary next">Read my letter</button>
+      </div>
+    </section>
+    <section id="letter" hidden aria-label="A Christmas love letter">
+      <div class="content">
+        <div id="sealed">
+          <h2>A Letter for You</h2>
+          <div class="post">
+            <button id="peek" data-sticker="peek" aria-label="Make the bunny wave"></button>
+            <button id="envelope" aria-label="Open my letter">
+              <span class="paper"><span>My dearest NISA,</span></span>
+              <span class="pocket"></span><span class="flap"></span>
+              <span class="seal"><svg viewBox="0 0 100 94" aria-hidden="true"><use href="#heart"/></svg></span>
+            </button>
+          </div>
+          <button class="primary" id="read">Break the seal</button>
+        </div>
+        <article hidden tabindex="-1">
+          <div class="letter-heading">
+            <h2>My dearest NISA,</h2>
+            <button class="friend" data-sticker="kisses" aria-label="Send a bunny kiss"></button>
+          </div>
+          <div id="words"></div>
+          <p class="sign-off">I miss you, I love you, NISA.</p>
+          <div class="hug">
+            <button class="friend" data-sticker="cuddle" aria-label="Give them a hug"></button>
+          </div>
+        </article>
+        <div class="actions">
+          <button class="text-button" data-gifts>Back to gifts</button>
+          <button class="primary" data-open="flowers" hidden>Flowers for You</button>
+          <button class="primary" data-finale hidden>One Last Surprise ❤️</button>
+        </div>
+      </div>
+    </section>
+    <section id="finale" hidden aria-labelledby="greeting">
+      <div class="content">
+        <h2 id="greeting">Merry Christmas, My Love</h2>
+        <div id="constellation">
+          <h3 id="name" aria-label="NISA">
+            <svg viewBox="0 0 365 118" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold-ink" x2=".15" y2="1">
+                  <stop stop-color="#ffc367"/><stop offset=".35" stop-color="#fffbe2"/>
+                  <stop offset=".72" stop-color="#ffda89"/><stop offset="1" stop-color="#fff6da"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#gold-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M14 42C-3 19 47 2 48 23C47 41 26 106 11 97C0 91 22 79 28 84M48 22C48 46 62 99 72 98C71 78 88 11 111 12Q125 14 108 28"/>
+                <path pathLength="1" d="M110 42Q87 16 161 21M144 21C127 43 112 104 93 97Q90 87 107 89C122 91 132 104 149 88"/>
+                <path pathLength="1" d="M221 39C252 2 176 13 174 41C171 62 231 58 210 85C198 101 150 108 155 85Q158 75 178 80"/>
+                <path pathLength="1" d="M217 95C246 113 267 22 312 16C293 44 280 100 301 98Q320 96 348 62M242 68Q283 61 312 66"/>
+              </g>
+            </svg>
+          </h3>
+        </div>
+        <div class="vows"><p>I miss you.</p> <p>I love you.</p></div>
+        <p class="promise">You're the most beautiful gift in my life.</p>
+        <div data-sticker="together" role="img" aria-label="A bear offers a flower to a blushing bunny and they hug in the snow."></div>
+        <small>Made with love, just for you. ❤️</small>
+        <button class="text-button" id="again">Replay Our Story</button>
+      </div>
+    </section>
+    <div class="curtain" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

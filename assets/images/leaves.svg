@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" preserveAspectRatio="none">
+<defs>
+ <g id="sprig">
+  <path d="M0 160Q0 80 24 1" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path fill="currentColor" d="M7 92Q-15 81-15 45Q8 59 7 92M6 95Q14 57 42 54Q39 76 6 95M12 55Q-2 37 3 16Q18 24 12 55M13 55Q21 29 43 24Q34 47 13 55M21 19Q19-3 42-19Q35 7 21 19M1 138Q-37 119-36 79Q-2 85 1 138M1 138Q7 99 40 93Q38 121 1 138"/>
+ </g>
+ <g id="patch">
+  <use href="#sprig" transform="translate(0 50) scale(1.4)"/>
+  <use href="#sprig" transform="translate(88 135) rotate(35)"/>
+  <use href="#sprig" transform="translate(65 137) rotate(-34)"/>
+  <use href="#sprig" transform="translate(179 176) scale(.7) rotate(39)"/>
+  <use href="#sprig" transform="translate(136 140) scale(.8)"/>
+  <use href="#sprig" transform="translate(260 193) scale(.5) rotate(55)"/>
+ </g>
+</defs>
+<g color="#236652" opacity=".4"><use href="#patch"/><use href="#patch" transform="translate(800 40) scale(-1 .85)"/></g>
+<g color="#050f21"><use href="#patch" transform="translate(12 62) scale(.87)"/><use href="#patch" transform="translate(770 125) scale(-1 .8)"/></g>
+</svg>

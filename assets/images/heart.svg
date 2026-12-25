@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+ <defs>
+  <linearGradient id="rim" x1=".1" y1="0" x2=".7" y2="1">
+   <stop stop-color="#ffefb6"/><stop offset=".12" stop-color="#ffa723"/><stop offset=".27" stop-color="#fffde1"/><stop offset=".45" stop-color="#e18a24"/><stop offset=".62" stop-color="#ffe797"/><stop offset=".73" stop-color="#fff9d1"/><stop offset=".95" stop-color="#bb6210"/><stop offset="1" stop-color="#fff5b1"/>
+  </linearGradient>
+  <radialGradient id="red" cx=".42" cy=".29" r=".68">
+   <stop stop-color="#ff7182"/><stop offset=".28" stop-color="#f42d4c"/><stop offset=".68" stop-color="#b40a2b"/><stop offset=".89" stop-color="#720920"/><stop offset="1" stop-color="#e53438"/>
+  </radialGradient>
+  <linearGradient id="gloss" x2=".3" y2=".9"><stop stop-color="#fffceb" stop-opacity=".95"/><stop offset="1" stop-color="#ffafbd" stop-opacity="0"/></linearGradient>
+  <path id="shape" d="M80 27C58-5 7 3 7 48Q7 89 80 135Q153 89 153 48C153 3 102-5 80 27Z"/>
+ </defs>
+ <use href="#shape" y="4" fill="#8b3a0c" stroke="#813809" stroke-width="8"/>
+ <use href="#shape" fill="url(#red)" stroke="url(#rim)" stroke-width="8"/>
+ <use href="#shape" transform="translate(8 7) scale(.9)" fill="none" stroke="#ffce7e" stroke-width="1.6" stroke-dasharray=".4 4" stroke-linecap="round"/>
+ <path fill="url(#gloss)" d="M22 52C19 26 53 7 71 33Q44 29 22 60M90 34Q120 4 139 47Q114 31 90 40"/>
+ <path fill="#fffde4" d="M33 11q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12"/>
+</svg>

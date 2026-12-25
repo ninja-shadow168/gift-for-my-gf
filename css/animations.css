@@ -1,0 +1,39 @@
+@keyframes hover{50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes gleam{0%,100%{opacity:.3;scale:.75}50%{opacity:1;scale:1.15}}
+@keyframes glide{from{left:-43%;transform:rotate(-5deg)}50%{transform:translateY(-3svh) rotate(4deg)}to{left:105%;transform:rotate(-8deg)}}
+@keyframes curl{0%{opacity:0;transform:scale(.35)}22%{opacity:.5}100%{opacity:0;transform:translate(120%,-320%) scale(2.4)}}
+@keyframes sway{0%{rotate:-1.2deg}100%{rotate:1.6deg}}
+@keyframes stalk{to{stroke-dashoffset:0}}
+@keyframes bloom{0%{transform:scale(.02) rotate(-24deg)}78%{transform:scale(1.08) rotate(2deg)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes unseal{to{transform:scale(1.24) translateY(120%) rotate(12deg);opacity:0}}
+@keyframes flap{0%{transform:rotateX(0);z-index:1}55%{z-index:1}56%,100%{z-index:-1}100%{transform:rotateX(179deg)}}
+@keyframes pull{to{transform:translateY(-86%) scale(1.04)}}
+@keyframes curtain{0%{opacity:0}48%,55%{opacity:1;transform:scale(1.6);background:#121935}100%{opacity:0;transform:scale(2);background:#121935}}
+@keyframes arrive{from{transform:scale(.88) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.moving .curtain{animation:curtain 1s ease-in-out;pointer-events:auto}
+.arrive .content{animation:arrive .8s cubic-bezier(.18,.67,.23,1)}
+.keepsake,.lid img,#hearts button span{animation:hover 4s ease-in-out infinite}
+.keepsake svg,#village i{animation:gleam 3s ease-in-out infinite}
+.keepsake svg:nth-of-type(2){animation-delay:-1.4s}
+#wishes,#wishes strong,.grown .phrase{animation:rise .95s .5s both}
+#wishes strong+strong{animation-delay:.9s}
+.sleigh{animation:glide 18s linear infinite;animation-delay:-6s}
+#smoke b{animation:curl 4s infinite}
+.grown .stalk{animation:stalk 1s var(--delay) both}
+.bloom{opacity:0}
+.grown .bloom{animation:rise .8s calc(.7s + var(--delay)) both}
+.grown .ring{animation:bloom 1.1s calc(.68s + var(--delay) + var(--layer)*.11s) both}
+.grown .leaf{animation:bloom .85s calc(.37s + var(--delay)) both}
+.grown .stem{animation:sway 3.5s var(--delay) ease-in-out alternate infinite}
+.grown .signature{opacity:1}
+.grown .signature path{stroke-dasharray:1;stroke-dashoffset:1;animation:stalk 1.55s 2.3s both}
+.grown .signature span{animation:rise 1.4s 3s both}
+.grown .phrase{animation-delay:3.25s}
+.opening .seal{animation:unseal .45s forwards}
+.opening .flap{animation:flap .75s .25s forwards}
+.opening .paper{animation:pull .9s .84s forwards}
+body:not(.still) article{animation:rise .85s backwards}
+.still *,.still *::after,.still *::before{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+.still .sleigh{animation:none;left:13%}
+.suspended *,.suspended *::after{animation-play-state:paused!important}
